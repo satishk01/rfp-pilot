@@ -1,0 +1,27 @@
+# Core (offline default needs only these)
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+httpx==0.27.2
+pytest==8.3.3
+python-multipart==0.0.20   # file uploads (/documents/upload)
+
+# Document parsing extras — install for the formats you accept.
+# pypdf                  # PDF extraction (docx/xlsx parse with stdlib only)
+# openpyxl               # optional richer xlsx handling
+
+# Optional vendor/backend extras — install only for the providers you enable.
+# boto3                 # AWS Bedrock
+# openai                # OpenAI / self-hosted (vLLM, Ollama OpenAI-compatible)
+# anthropic             # Anthropic
+# psycopg[binary]       # pgvector backend
+# pgvector
+# opensearch-py         # OpenSearch backend
+
+# Optional vendor/backend extras — install only for the providers you enable.
+# boto3                 # AWS Bedrock
+# openai                # OpenAI / self-hosted (vLLM, Ollama OpenAI-compatible)
+# anthropic             # Anthropic
+# psycopg[binary]       # pgvector backend
+# pgvector
+# opensearch-py         # OpenSearch backend

@@ -1,0 +1,50 @@
+services:
+  discovery:
+    build: .
+    ports:
+      - "8080:8000"
+    volumes:
+      # Library, projects, artifacts and jobs persist across container restarts.
+      - rfpilot-state:/data
+    environment:
+      # Offline defaults — override to switch vendors/backends.
+      - LLM_PROVIDER=${LLM_PROVIDER:-local-extractive}
+      - EMBEDDING_PROVIDER=${EMBEDDING_PROVIDER:-local-hashing}
+      - RETRIEVAL_BACKEND=${RETRIEVAL_BACKEND:-memory}
+      - STATE_PATH=${STATE_PATH:-/data/rfpilot-state.db}
+      - AUTH_ENABLED=${AUTH_ENABLED:-true}
+      - API_KEYS=${API_KEYS:-dev-key:admin:default}
+      - GROUNDING_THRESHOLD=${GROUNDING_THRESHOLD:-0.15}
+      - AUTOFILL_THRESHOLD=${AUTOFILL_THRESHOLD:-0.55}
+      - CHUNK_CHARS=${CHUNK_CHARS:-1200}
+      - CHUNK_OVERLAP=${CHUNK_OVERLAP:-150}
+      - RATE_LIMIT_RPM=${RATE_LIMIT_RPM:-240}
+      - PRIVATE_ONLY_TENANTS=${PRIVATE_ONLY_TENANTS:-}
+      # For self-hosted LLM (Ollama/vLLM): LLM_PROVIDER=self-hosted
+      - SELF_HOSTED_BASE_URL=${SELF_HOSTED_BASE_URL:-}
+      # For sqlite retrieval backend (no Postgres, persistent corpus):
+      #   RETRIEVAL_BACKEND=sqlite
+      - SQLITE_PATH=${SQLITE_PATH:-/data/corpus.db}
+      # For pgvector: set RETRIEVAL_BACKEND=pgvector and PG_DSN
+      - PG_DSN=${PG_DSN:-}
+      # For self-hosted embeddings (Ollama): EMBEDDING_PROVIDER=self-hosted-embed
+      - EMBEDDING_BASE_URL=${EMBEDDING_BASE_URL:-}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-}
+      - CORS_ORIGINS=${CORS_ORIGINS:-}
+
+  # Optional production retrieval backend (pgvector).
+  # Enable with:  docker compose --profile pg up
+  postgres:
+    image: pgvector/pgvector:pg16
+    profiles: ["pg"]
+    environment:
+      - POSTGRES_PASSWORD=discovery
+      - POSTGRES_DB=discovery
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+volumes:
+  rfpilot-state:
+  pg-data:

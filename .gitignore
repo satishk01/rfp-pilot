@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+discovery.db*
+data/
+ui/node_modules/
+ui/dist/
+New folder/
+docs/_video_work/
